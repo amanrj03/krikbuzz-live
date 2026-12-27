@@ -21,8 +21,8 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full system diagram, data model
 
 | Role | Email | Password | Notes |
 |---|---|---|---|
-| **Admin** *(auto-seeded on boot)* | `admin@krikbuzz.live` | `ADMIN_PASSWORD` env var (default in `.env.example`) | Unlocks `POST /api/matches/:id/simulate` and the Admin Match Controls strip |
-| **Fan** | Sign up via UI or `POST /api/auth/signup` | User-chosen (`>= 6` chars) | Server always enforces `role: "fan"` (ignores client role input) |
+| **Admin** *(auto-seeded demo account)* | `admin@krikbuzz.live` | `Admin@Krikbuzz2026!` | Demo-only evaluator login (override via `ADMIN_PASSWORD` in `.env`). Unlocks `POST /api/matches/:id/simulate` and the Admin Match Controls strip. |
+| **Fan** | Sign up via UI or `POST /api/auth/signup` | User-chosen (`>= 6` chars) | Server always enforces `role: "fan"` (ignores client role input). |
 
 ---
 
