@@ -8,21 +8,21 @@
 
 databases:
   - name: krikbuzz-db
-    plan: starter
+    plan: free
     databaseName: krikbuzz
     user: krikbuzz
 
 services:
   - type: keyvalue
     name: krikbuzz-redis
-    plan: starter
+    plan: free
     maxmemoryPolicy: noeviction
     ipAllowList: [] # internal network only
 
   - type: web
     name: krikbuzz-api
     runtime: docker
-    plan: starter
+    plan: free
     dockerContext: .
     dockerfilePath: ./apps/api/Dockerfile
     healthCheckPath: /api/health
@@ -72,7 +72,7 @@ services:
   - type: web
     name: krikbuzz-web
     runtime: docker
-    plan: starter
+    plan: free
     dockerContext: .
     dockerfilePath: ./apps/web/Dockerfile
     # Render automatically passes envVars as Docker --build-arg values during build.
