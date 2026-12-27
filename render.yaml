@@ -1,0 +1,87 @@
+# Render Blueprint for Krikbuzz Live
+# IMPORTANT (Uptime through Jan 31):
+# - Render Free Web Services spin down after inactivity (which stops the live `demo` simulator
+#   and adds cold-start latency during evaluator grading).
+# - Render Free PostgreSQL expires after 30 days.
+# For continuous evaluator availability through Jan 31, select `starter` plans (or higher)
+# for `krikbuzz-db`, `krikbuzz-redis`, and `krikbuzz-api`.
+
+databases:
+  - name: krikbuzz-db
+    plan: starter
+    databaseName: krikbuzz
+    user: krikbuzz
+
+services:
+  - type: keyvalue
+    name: krikbuzz-redis
+    plan: starter
+    maxmemoryPolicy: noeviction
+    ipAllowList: [] # internal network only
+
+  - type: web
+    name: krikbuzz-api
+    runtime: docker
+    plan: starter
+    dockerContext: .
+    dockerfilePath: ./apps/api/Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: krikbuzz-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: krikbuzz-redis
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false # Set to your live krikbuzz-web https:// URL after web deploys
+      - key: ADMIN_EMAIL
+        value: admin@krikbuzz.live
+      - key: ADMIN_PASSWORD
+        sync: false # Set a strong admin password in the Render dashboard
+      - key: ADMIN_NAME
+        value: Match Admin
+      - key: SIMULATOR_ENABLED
+        value: "true"
+      - key: DEMO_OVERS_PER_INNINGS
+        value: "5"
+      - key: SIMULATOR_INTERVAL_MS
+        value: "2500"
+      - key: AI_PROVIDER
+        value: auto
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: AI_TIMEOUT_MS
+        value: "6000"
+
+  - type: web
+    name: krikbuzz-web
+    runtime: docker
+    plan: starter
+    dockerContext: .
+    dockerfilePath: ./apps/web/Dockerfile
+    # Render automatically passes envVars as Docker --build-arg values during build.
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: NEXT_PUBLIC_API_URL
+        sync: false # Paste live krikbuzz-api https:// URL BEFORE building web
+      - key: NEXT_PUBLIC_WS_URL
+        sync: false # Optional: wss://<api-host>/ws (auto-derived from NEXT_PUBLIC_API_URL if blank)
