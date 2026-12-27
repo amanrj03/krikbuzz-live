@@ -6,13 +6,12 @@ A real-time, mobile-first AI cricket match centre engineered for sub-second scor
 
 ## Live Deployment & Verified Benchmarks
 
-- **Frontend (Render Web Service):** _`<paste-render-web-url-after-deploy>`_
-- **Backend API & WS (Render Web Service):** _`<paste-render-api-url-after-deploy>`_
-- **Health Check:** `<api-url>/api/health` → `{ "status": "ok" }`
-- **Verified Local 50-Client WS Benchmark (via Nginx across `api-1` & `api-2`):**
-  - `50` concurrent clients | `15` disconnected mid-match & reconnected with `?since=<lastSeq>`
-  - Latency: **`avg 3ms` | `p50 3ms` | `p95 5ms` | `max 5ms`** (SLA `< 1000ms`)
-  - **`0` order errors | `0` duplicate errors | `0` gap errors**
+- **Frontend (Render Web Service):** https://krikbuzz-web-ato6.onrender.com
+- **Backend API & WS (Render Web Service):** https://krikbuzz-api-w8u2.onrender.com
+- **Health Check:** https://krikbuzz-api-w8u2.onrender.com/api/health → `{ "status": "ok" }`
+- **Verified 50-Client WS Benchmarks:**
+  - **Local (via Nginx across `api-1` & `api-2`):** `50` concurrent clients | `15` reconnected | **`avg 3ms` | `p50 3ms` | `p95 5ms` | `max 5ms`** (SLA `< 1000ms`) | **`0` order / `0` duplicate / `0` gap errors**
+  - **Live Render (`wss://krikbuzz-api-w8u2.onrender.com/ws`):** `50` concurrent clients | `15` reconnected | **`0` order / `0` duplicate / `0` gap errors** | inter-client spread `~455ms` *(raw `receiveTs - serverTs` includes client/server clock skew)*
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full system diagram, data model, trade-offs, and 100,000-fan scaling analysis.
 
