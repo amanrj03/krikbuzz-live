@@ -1,0 +1,21 @@
+{
+  "name": "krikbuzz-live",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Real-time, mobile-first AI cricket match centre",
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @krikbuzz/shared build && pnpm --filter @krikbuzz/api build && pnpm --filter @krikbuzz/web build",
+    "dev:api": "pnpm --filter @krikbuzz/api dev",
+    "dev:web": "pnpm --filter @krikbuzz/web dev",
+    "db:generate": "pnpm --filter @krikbuzz/api db:generate",
+    "db:push": "pnpm --filter @krikbuzz/api db:push",
+    "db:seed": "pnpm --filter @krikbuzz/api db:seed",
+    "test": "pnpm --filter @krikbuzz/shared test && pnpm --filter @krikbuzz/api test",
+    "test:ws": "pnpm --filter @krikbuzz/api test:ws",
+    "typecheck": "pnpm -r typecheck"
+  }
+}
