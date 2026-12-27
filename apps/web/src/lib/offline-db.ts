@@ -60,6 +60,15 @@ export async function loadOfflineMatch(matchId: string): Promise<OfflineMatchCac
       req.onerror = () => reject(req.error);
     });
     db.close();
+    // Reject corrupted or incompatible cached snapshots (e.g. missing numeric runRate)
+    if (
+      !result ||
+      !result.match ||
+      typeof result.match.runRate !== "number" ||
+      typeof result.match.runs !== "number"
+    ) {
+      return null;
+    }
     return result;
   } catch {
     return null;

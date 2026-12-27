@@ -95,7 +95,7 @@ export function BallFeed({ balls, summaries, loading, replayedSeqs }: BallFeedPr
               Innings {summary.innings} Summary · {summary.team}
             </h3>
             <span className="tabular-nums text-xs font-semibold text-[#111827]">
-              {summary.runs}/{summary.wickets} ({summary.overs} ov · RR {summary.runRate.toFixed(2)})
+              {summary.runs}/{summary.wickets} ({summary.overs} ov · RR {(summary.runRate ?? 0).toFixed(2)})
             </span>
           </div>
           <ul className="space-y-1 text-[13px] leading-snug text-[#4B5563]">

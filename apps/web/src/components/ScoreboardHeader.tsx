@@ -315,7 +315,7 @@ export function ScoreboardHeader({
                 ({match.overs} / {match.oversPerInnings} ov)
               </span>
               <span className="tabular-nums text-xs font-medium text-emerald-100/90">
-                CRR <strong className="text-white">{match.runRate.toFixed(2)}</strong>
+                CRR <strong className="text-white">{(match.runRate ?? 0).toFixed(2)}</strong>
               </span>
               {targetRuns !== null && (
                 <span className="tabular-nums text-xs font-medium text-emerald-100/90">
@@ -324,7 +324,7 @@ export function ScoreboardHeader({
               )}
               {requiredRunRate !== null && (
                 <span className="tabular-nums text-xs font-medium text-emerald-100/90">
-                  RRR <strong className="text-white">{requiredRunRate.toFixed(2)}</strong>
+                  RRR <strong className="text-white">{(requiredRunRate ?? 0).toFixed(2)}</strong>
                 </span>
               )}
             </div>
